@@ -1,11 +1,14 @@
-const CACHE_NAME = "registro-emocional-cache-v1";
+const CACHE_NAME = "registro-emocional-cache-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./social-preview.png"
 ];
 
 self.addEventListener("install", (event) => {

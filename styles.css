@@ -119,6 +119,10 @@ button {
   align-items: center;
 }
 
+.panel-guide {
+  margin-bottom: 20px;
+}
+
 .status-strip strong {
   display: block;
   margin-bottom: 4px;
@@ -188,6 +192,13 @@ button {
   padding: 12px 14px;
   background: var(--paper-strong);
   min-width: 0;
+}
+
+.icon-btn {
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 14px;
+  align-self: end;
 }
 
 .primary-btn,
@@ -355,6 +366,35 @@ button {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.85);
   padding: 16px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-card {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.86);
+  padding: 16px;
+}
+
+.guide-card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.guide-card p,
+.guide-note {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.guide-note {
+  margin-top: 14px;
 }
 
 .chip-title {
@@ -650,6 +690,10 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
   .panel-history {
     grid-column: auto;
   }
@@ -682,6 +726,18 @@ button {
   .month-summary,
   .entry-preview {
     grid-template-columns: 1fr;
+  }
+
+  .month-controls {
+    width: 100%;
+  }
+
+  .month-input {
+    width: 100%;
+  }
+
+  .month-input input {
+    width: 100%;
   }
 
   .calendar-grid,

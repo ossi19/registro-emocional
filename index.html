@@ -5,8 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f26b70">
     <meta name="description" content="Registro emocional mensual con rueda personalizada, tabla y estadísticas.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Registro Emocional">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Registro Emocional">
+    <meta property="og:description" content="Rellena tus emociones del día, guarda historial y genera una rueda personalizada para compartir.">
+    <meta property="og:url" content="https://ossi19.github.io/registro-emocional/">
+    <meta property="og:image" content="https://ossi19.github.io/registro-emocional/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Registro Emocional">
+    <meta name="twitter:description" content="Registro emocional mensual con rueda personalizada, tabla y estadísticas.">
+    <meta name="twitter:image" content="https://ossi19.github.io/registro-emocional/social-preview.png">
+    <link rel="canonical" href="https://ossi19.github.io/registro-emocional/">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <link rel="stylesheet" href="./styles.css">
     <title>Registro Emocional</title>
   </head>
@@ -22,6 +38,7 @@
           </p>
         </div>
         <div class="hero-actions">
+          <button id="shareAppBtn" class="primary-btn" type="button">Compartir app</button>
           <button id="installBtn" class="ghost-btn" type="button" hidden>Instalar app</button>
           <button id="backupBtn" class="ghost-btn" type="button">Descargar copia</button>
           <label class="ghost-btn upload-btn" for="restoreInput">Importar copia</label>
@@ -40,6 +57,33 @@
         </div>
       </section>
 
+      <section class="panel panel-guide">
+        <div class="panel-head compact">
+          <div>
+            <p class="panel-kicker">Uso rápido</p>
+            <h2>Lista para abrir desde el enlace</h2>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <strong>1. Toca el día</strong>
+            <p>El calendario está en el orden del registro: viernes, sábado, domingo, lunes, martes, miércoles y jueves.</p>
+          </article>
+          <article class="guide-card">
+            <strong>2. Elige emociones</strong>
+            <p>Selecciona una emoción principal y, si quiere, añade varias secundarias desde la rueda.</p>
+          </article>
+          <article class="guide-card">
+            <strong>3. Crea el reporte</strong>
+            <p>Al pulsar “Crear reporte” tendrá la rueda, la tabla clásica y las estadísticas para compartir.</p>
+          </article>
+        </div>
+        <p class="guide-note">
+          En Android puede abrir el enlace en Chrome y usar “Añadir a pantalla de inicio” para que quede como una app.
+          El historial se guarda automáticamente en ese móvil.
+        </p>
+      </section>
+
       <main class="app-grid">
         <section class="panel panel-calendar">
           <div class="panel-head">
@@ -48,10 +92,12 @@
               <h2>Mes actual</h2>
             </div>
             <div class="month-controls">
+              <button id="prevMonthBtn" class="ghost-btn icon-btn" type="button" aria-label="Mes anterior">◀</button>
               <label class="month-input">
                 <span>Mes</span>
                 <input id="monthPicker" type="month">
               </label>
+              <button id="nextMonthBtn" class="ghost-btn icon-btn" type="button" aria-label="Mes siguiente">▶</button>
               <button id="todayBtn" class="soft-btn" type="button">Ir a hoy</button>
             </div>
           </div>

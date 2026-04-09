@@ -122,6 +122,7 @@ function init() {
 
 function cacheElements() {
   els = {
+    shareAppBtn: document.getElementById("shareAppBtn"),
     installBtn: document.getElementById("installBtn"),
     backupBtn: document.getElementById("backupBtn"),
     restoreInput: document.getElementById("restoreInput"),
@@ -129,7 +130,9 @@ function cacheElements() {
     statusText: document.getElementById("statusText"),
     completionBadge: document.getElementById("completionBadge"),
     historyBadge: document.getElementById("historyBadge"),
+    prevMonthBtn: document.getElementById("prevMonthBtn"),
     monthPicker: document.getElementById("monthPicker"),
+    nextMonthBtn: document.getElementById("nextMonthBtn"),
     todayBtn: document.getElementById("todayBtn"),
     registeredCount: document.getElementById("registeredCount"),
     distinctCount: document.getElementById("distinctCount"),
@@ -167,12 +170,22 @@ function cacheElements() {
 }
 
 function bindEvents() {
+  els.shareAppBtn.addEventListener("click", shareApp);
+
   els.monthPicker.addEventListener("change", (event) => {
     state.selectedMonth = event.target.value || monthKey(new Date());
     ensureSelection();
     updateReportAvailability();
     persist();
     renderAll();
+  });
+
+  els.prevMonthBtn.addEventListener("click", () => {
+    changeMonth(-1);
+  });
+
+  els.nextMonthBtn.addEventListener("click", () => {
+    changeMonth(1);
   });
 
   els.todayBtn.addEventListener("click", () => {
@@ -264,7 +277,7 @@ function renderStatus() {
   els.distinctCount.textContent = String(stats.distinctEmotions);
   els.monthCompleteText.textContent = stats.daysWithPrimary === totalDays ? "Sí" : "No";
   els.statusTitle.textContent = "Guardado local activo";
-  els.statusText.textContent = "Todo se guarda en este navegador. También puedes hacer copia JSON por seguridad.";
+  els.statusText.textContent = "Todo se guarda en este navegador del móvil. También puedes hacer copia JSON por seguridad.";
 }
 
 function renderCalendar() {
@@ -768,6 +781,16 @@ function ensureSelection() {
   state.selectedDate = dateKey(new Date(year, monthNumber - 1, 1));
 }
 
+function changeMonth(offset) {
+  const [year, monthNumber] = state.selectedMonth.split("-").map(Number);
+  const targetDate = new Date(year, monthNumber - 1 + offset, 1);
+  state.selectedMonth = monthKey(targetDate);
+  ensureSelection();
+  updateReportAvailability();
+  persist();
+  renderAll();
+}
+
 function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) {
@@ -1015,6 +1038,30 @@ async function exportWheel(mode) {
   link.download = file.name;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+async function shareApp() {
+  const url = new URL("./", window.location.href).href;
+  const payload = {
+    title: "Registro Emocional",
+    text: "Te paso la app del registro emocional para que la abras en el móvil y se te guarde el historial.",
+    url
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(payload);
+      return;
+    } catch (error) {
+      if (error && error.name === "AbortError") {
+        return;
+      }
+    }
+  }
+
+  await writeClipboardText(url);
+  els.statusTitle.textContent = "Enlace copiado";
+  els.statusText.textContent = "Ya puedes pegar el enlace y enviarlo por WhatsApp.";
 }
 
 async function copySummary() {
