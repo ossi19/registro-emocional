@@ -1,0 +1,18 @@
+{
+  "name": "Registro Emocional",
+  "short_name": "Emociones",
+  "description": "Registro emocional mensual con rueda personalizada, tabla y estadísticas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f4ef",
+  "theme_color": "#f26b70",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

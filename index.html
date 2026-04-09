@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f26b70">
+    <meta name="description" content="Registro emocional mensual con rueda personalizada, tabla y estadísticas.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Registro Emocional</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Registro emocional Android-friendly</p>
+          <h1>Rueda, tabla, estadísticas e historial sin pagar infraestructura</h1>
+          <p class="hero-copy">
+            Guarda cada día del mes, genera una rueda personalizada con solo las emociones sentidas
+            y comparte el resultado fácilmente por WhatsApp.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="installBtn" class="ghost-btn" type="button" hidden>Instalar app</button>
+          <button id="backupBtn" class="ghost-btn" type="button">Descargar copia</button>
+          <label class="ghost-btn upload-btn" for="restoreInput">Importar copia</label>
+          <input id="restoreInput" type="file" accept="application/json" hidden>
+        </div>
+      </header>
+
+      <section class="status-strip">
+        <div>
+          <strong id="statusTitle">Guardado local activo</strong>
+          <span id="statusText">Los cambios se guardan automáticamente en este dispositivo.</span>
+        </div>
+        <div class="status-badges">
+          <span class="badge" id="completionBadge">0 / 0 días con emoción principal</span>
+          <span class="badge badge-soft" id="historyBadge">Historial listo</span>
+        </div>
+      </section>
+
+      <main class="app-grid">
+        <section class="panel panel-calendar">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Calendario</p>
+              <h2>Mes actual</h2>
+            </div>
+            <div class="month-controls">
+              <label class="month-input">
+                <span>Mes</span>
+                <input id="monthPicker" type="month">
+              </label>
+              <button id="todayBtn" class="soft-btn" type="button">Ir a hoy</button>
+            </div>
+          </div>
+
+          <div class="month-summary">
+            <div class="summary-card">
+              <span>Días registrados</span>
+              <strong id="registeredCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>Emociones distintas</span>
+              <strong id="distinctCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>Mes completo</span>
+              <strong id="monthCompleteText">No</strong>
+            </div>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid" aria-live="polite"></div>
+        </section>
+
+        <section class="panel panel-editor">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Editor del día</p>
+              <h2 id="editorTitle">Selecciona un día</h2>
+            </div>
+            <button id="clearDayBtn" class="danger-btn" type="button">Borrar día</button>
+          </div>
+
+          <div class="entry-preview">
+            <div class="preview-card">
+              <span>Principal</span>
+              <strong id="primaryPreview">Sin seleccionar</strong>
+            </div>
+            <div class="preview-card">
+              <span>Secundarias</span>
+              <strong id="secondaryPreview">0 emociones</strong>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button id="pickPrimaryBtn" class="primary-btn" type="button">Elegir emoción principal</button>
+            <button id="addSecondaryBtn" class="soft-btn" type="button">Añadir secundarias</button>
+          </div>
+
+          <div class="chip-box">
+            <p class="chip-title">Secundarias seleccionadas</p>
+            <div id="secondaryChips" class="chip-wrap"></div>
+          </div>
+
+          <div class="picker-box">
+            <div class="picker-head">
+              <div>
+                <p class="panel-kicker">Selector</p>
+                <h3 id="pickerTitle">Elige una emoción</h3>
+              </div>
+              <input id="emotionSearch" class="search-input" type="search" placeholder="Buscar emoción">
+            </div>
+            <div id="categoryTabs" class="category-tabs"></div>
+            <div id="recentBox" class="recent-box"></div>
+            <div id="emotionGroups" class="emotion-groups"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-history">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">Historial</p>
+              <h2>Meses guardados</h2>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </main>
+
+      <section class="panel panel-report">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Reporte</p>
+            <h2>Resumen del mes</h2>
+          </div>
+          <div class="report-actions">
+            <button id="createReportBtn" class="primary-btn" type="button">Crear reporte</button>
+            <button id="printBtn" class="ghost-btn" type="button">Imprimir / PDF</button>
+          </div>
+        </div>
+
+        <div class="tabbar" role="tablist" aria-label="Pestañas del reporte">
+          <button class="tab-btn active" type="button" data-tab="wheel">🎯 Rueda</button>
+          <button class="tab-btn" type="button" data-tab="table">📋 Tabla</button>
+          <button class="tab-btn" type="button" data-tab="stats">📊 Stats</button>
+        </div>
+
+        <div id="reportEmptyState" class="empty-state">
+          Completa al menos un día del mes para generar el reporte.
+        </div>
+
+        <div id="reportContent" hidden>
+          <section class="tab-panel active" data-panel="wheel">
+            <div class="wheel-layout">
+              <div class="canvas-card">
+                <canvas id="wheelCanvas" width="1400" height="1400" aria-label="Rueda emocional personalizada"></canvas>
+              </div>
+              <div class="wheel-side">
+                <div class="info-card">
+                  <span>Mes analizado</span>
+                  <strong id="wheelMonthLabel">-</strong>
+                </div>
+                <div class="info-card">
+                  <span>Total de selecciones</span>
+                  <strong id="wheelSelections">0</strong>
+                </div>
+                <div class="info-card">
+                  <span>Emociones más visibles</span>
+                  <strong id="wheelTop">-</strong>
+                </div>
+                <div class="stack-actions">
+                  <button id="shareWheelBtn" class="primary-btn" type="button">Compartir rueda</button>
+                  <button id="downloadWheelBtn" class="soft-btn" type="button">Descargar PNG</button>
+                </div>
+                <p class="helper-text">
+                  Más frecuencia = más color. Las emociones no sentidas quedan casi transparentes para que
+                  la rueda refleje solo lo vivido ese mes.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-panel="table">
+            <div class="report-table-wrap">
+              <div id="reportGridTable" class="report-grid-table"></div>
+              <div class="details-card">
+                <div class="details-head">
+                  <h3>Detalle diario</h3>
+                  <button id="copySummaryBtn" class="ghost-btn" type="button">Copiar resumen</button>
+                </div>
+                <div id="dailySummaryTable" class="daily-summary-table"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-panel="stats">
+            <div class="stats-layout">
+              <div class="details-card">
+                <h3>Ranking de emociones</h3>
+                <div id="topEmotionStats" class="stats-list"></div>
+              </div>
+              <div class="details-card">
+                <h3>Desglose por categoría</h3>
+                <div id="categoryStats" class="stats-list"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <template id="dayCellTemplate">
+      <button class="day-cell" type="button">
+        <span class="day-number"></span>
+        <span class="day-name"></span>
+        <span class="day-emotion"></span>
+      </button>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
